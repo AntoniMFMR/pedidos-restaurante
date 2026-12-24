@@ -17,7 +17,7 @@ Python 3.11 o superior.
 
 Swagger: http://127.0.0.1:8000/docs
 
-## Funciones
+## Funciones disponibles
 - PR-4: GET /menu/disponibles
 - PR-5: POST /pedidos, ejemplo: `{"cliente":"Ana","items":[{"plato_id":1,"cantidad":2}]}`
 - PR-6: POST /pedidos/1/cancelacion (antes de 15 minutos, sin pago).
@@ -26,4 +26,6 @@ Swagger: http://127.0.0.1:8000/docs
 Los pagos, consultas diarias y liberación por vencimiento están pendientes (PR-7 a PR-11). No se integran pagos reales ni autenticación.
 
 ## Convenciones
-Ramas PR-<n>-descripcion, commits PR-<n> Verbo en presente, títulos de PR con clave Jira. Revisar antes de fusionar a main. No simular commits ni aprobaciones.
+Ramas PR-<n>-descripcion, commits PR-<n> Verbo en presente, títulos de PR con clave Jira. Revisar antes de fusionar a main. No simular commits ni aprobaciones. Ver [acuerdos de trabajo](docs/acuerdos-de-trabajo.md).
+
+Tests: se ejecutan en cada PR hacia main con GitHub Actions (workflow CI, job tests).
