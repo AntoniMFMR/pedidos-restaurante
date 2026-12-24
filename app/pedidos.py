@@ -4,6 +4,7 @@ from decimal import Decimal
 from threading import RLock
 
 PERU = timezone(timedelta(hours=-5))
+LIMITE = timedelta(minutes=15)
 CATALOGO = {1: ('Lomo saltado', Decimal('25.00'), 10), 2: ('Arroz con pollo', Decimal('18.00'), 8), 3: ('Ceviche', Decimal('30.00'), 5), 4: ('Chicha morada', Decimal('6.00'), 12)}
 stock = {k: v[2] for k, v in CATALOGO.items()}
 lock = RLock()
@@ -46,4 +47,14 @@ def registrar(cliente, items):
         pedido = Pedido(max(pedidos, default=0)+1, cliente.strip(), detalle, sum((d['subtotal'] for d in detalle), Decimal('0')), ahora())
         for k,n in cantidades.items(): stock[k] -= n
         pedidos[pedido.id] = pedido
+        return pedido
+
+def cancelar(pedido_id):
+    with lock:
+        pedido = pedidos.get(pedido_id)
+        if pedido is None: raise NoEncontrado('El pedido no existe')
+        if pedido.estado != 'pendiente': raise Conflicto('El pedido no está pendiente')
+        if ahora() - pedido.fecha >= LIMITE: raise Conflicto('El plazo de cancelación ha vencido')
+        for item in pedido.detalle: stock[item['plato_id']] += item['cantidad']
+        pedido.estado = 'cancelado'
         return pedido
