@@ -35,3 +35,12 @@ def registrar(nuevo: NuevoPedido):
         raise HTTPException(404, str(e)) from e
     except pedidos.Conflicto as e:
         raise HTTPException(409, str(e)) from e
+
+@app.post('/pedidos/{pedido_id}/cancelacion')
+def cancelar(pedido_id: int):
+    try:
+        return pedidos.cancelar(pedido_id)
+    except pedidos.NoEncontrado as e:
+        raise HTTPException(404, str(e)) from e
+    except pedidos.Conflicto as e:
+        raise HTTPException(409, str(e)) from e
