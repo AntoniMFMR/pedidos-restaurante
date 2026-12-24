@@ -8,8 +8,8 @@ from app import pedidos
 app = FastAPI(title='Pedidos de Restaurante')
 
 class Item(BaseModel):
-    plato_id: int = Field(gt=0)
-    cantidad: int = Field(gt=0)
+    plato_id: int = Field(gt=0, strict=True)
+    cantidad: int = Field(gt=0, strict=True)
 
 class NuevoPedido(BaseModel):
     cliente: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
